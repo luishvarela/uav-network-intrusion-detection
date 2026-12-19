@@ -1,0 +1,15 @@
+# Local experiment artifacts
+/checkpoints/
+/runs/
+/data/data.csv.gz
+*.pt
+*.pkl
+*.part
+*.tmp
+.venv*/
+.env
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
+.pytest_cache/
+.DS_Store

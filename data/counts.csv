@@ -1,0 +1,15 @@
+family,external,test,train,validation
+DoS,0,3000,8100,900
+Injection,0,250,675,75
+Ip Spoofing,0,250,675,75
+MITM,0,2500,6750,750
+Manipulation,0,250,675,75
+Password Cracking,2000,0,0,0
+Regular,0,12500,33750,3750
+Replay,0,250,675,75
+UDP_Flood,0,3000,8100,900
+Unauth,0,250,675,75
+Video,0,2500,6750,750
+hulk,2000,0,0,0
+slowhttptest,2000,0,0,0
+slowloris,0,250,675,75

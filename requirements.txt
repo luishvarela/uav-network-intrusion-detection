@@ -1,10 +1,6 @@
-jupyterlab
-numpy
-pandas
-scikit-learn
-torch
-matplotlib
-seaborn
-joblib
-tqdm
-optuna
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+scikit-learn>=1.4
+ipykernel>=6
+torch>=2.6
