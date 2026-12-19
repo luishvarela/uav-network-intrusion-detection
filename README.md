@@ -1,4 +1,4 @@
-# UAV network intrusion detection
+# UAV Network Intrusion Detection
 
 How much accuracy does a network traffic classifier lose when its inputs are perturbed? How much of that loss does adversarial training recover? This study compares five neural architectures on the **ISOT drone traffic dataset**, using both pooled and federated training.
 
