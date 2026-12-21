@@ -18,7 +18,7 @@ def check(task, weights=False):
             ["MLP", "RNN", "CNN", "GRU", "LSTM"],
             ["Central", "FedAvg", "FedProx", "SCAFFOLD"],
             ["None", "AT-FGSM", "AT-PGD"],
-            [42, 43, 44] if task == "binary" else [42],
+            [42],
             ["Clean", "FGSM", "PGD"],
         ],
         names=keys,

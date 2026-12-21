@@ -102,13 +102,13 @@ def run(
         if mode != "train":
             raise ValueError("Rate overrides require train mode")
         chosen.update(rates)
-    # if (
-    #     mode in ("extend", "evaluate")
-    #     and fingerprint() != (ROOT / "results/protocol.sha256").read_text().strip()
-    # ):
-    #     raise ValueError(
-    #         "Source or data changed. Restore the study files or use train mode."
-    #     )
+    if (
+        mode in ("extend", "evaluate")
+        and fingerprint() != (ROOT / "results/protocol.sha256").read_text().strip()
+    ):
+        raise ValueError(
+            "Source or data changed. Restore the study files or use train mode."
+        )
     if mode != "saved":
         folder = ROOT / "runs" / task / mode / fingerprint()[:16]
         E.init(task, folder, mode == "smoke")

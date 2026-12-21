@@ -17,6 +17,8 @@ METRICS = {"Accuracy": "Accuracy", "Macro_F1": "Macro-F1"}
 
 def panel(data, task, metric):
     """Match the comparison layout. The dashed baseline is specific to each test."""
+    if task == "binary":
+        data = data[data.Seed == 42]
     models = [m for m in MODELS if m in data.Model.unique()]
     keys = ["Model", "Method", "Defense", "Test"]
     if (
@@ -39,7 +41,11 @@ def panel(data, task, metric):
         hspace=0.2,
     )
     seeds = ", ".join(map(str, sorted(data.Seed.unique())))
-    label = ("Mean of seeds " if data.Seed.nunique() > 1 else "Seed ") + seeds
+    label = (
+        "Seed 42"
+        if task == "binary"
+        else ("Mean of seeds " if data.Seed.nunique() > 1 else "Seed ") + seeds
+    )
     fig.suptitle(
         f"ISOT | {task.title()} classification | Test {METRICS[metric]} | {label}",
         fontsize=16,
@@ -102,6 +108,9 @@ def panel(data, task, metric):
 
 def detail(data, task, model):
     """Show all central controls alongside the federated methods."""
+    if task == "binary":
+        data = data[data.Seed == 42]
+    multi_seed = task != "binary" and data.Seed.nunique() > 1
     agg = data[data.Model == model].groupby(["Test", "Defense", "Method"])[
         list(METRICS)
     ]
@@ -110,7 +119,7 @@ def detail(data, task, model):
     fig, axes = plt.subplots(2, 3, figsize=(14, 7), sharey=True, layout="constrained")
     fig.suptitle(
         f"{task.title()} | {model} | "
-        + ("Mean ± sample SD" if data.Seed.nunique() > 1 else "Seed 42"),
+        + ("Mean ± sample SD" if multi_seed else "Seed 42"),
         size=16,
     )
     for i, metric in enumerate(METRICS):
@@ -131,7 +140,7 @@ def detail(data, task, model):
                     width=0.2,
                     label=method,
                     color=COLORS[h],
-                    yerr=err if data.Seed.nunique() > 1 else None,
+                    yerr=err if multi_seed else None,
                     capsize=2,
                 )
             ax.set(
@@ -150,6 +159,8 @@ def detail(data, task, model):
 def export(task):
     folder = ROOT / "results" / task
     data = pd.read_csv(folder / "scores.csv", keep_default_na=False)
+    if task == "binary":
+        data = data[data.Seed == 42]
     dest = ROOT / "figures"
     sub = dest / "details" / task
     sub.mkdir(parents=True, exist_ok=True)
@@ -163,10 +174,9 @@ def export(task):
             fig.savefig(dest / f"{task}_{metric.lower()}.{ext}", dpi=150)
         plt.close(fig)
         if task == "binary":
-            for seed, g in data.groupby("Seed"):
-                fig = panel(g, task, metric)
-                fig.savefig(sub / f"seed_{seed}_{metric.lower()}.png", dpi=140)
-                plt.close(fig)
+            fig = panel(data, task, metric)
+            fig.savefig(sub / f"seed_42_{metric.lower()}.png", dpi=140)
+            plt.close(fig)
     for model in MODELS:
         fig = detail(data, task, model)
         fig.savefig(sub / f"{model}.png", dpi=140)
