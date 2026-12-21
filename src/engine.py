@@ -90,7 +90,9 @@ def perturb(m, x, y, name, kind, train=False):
         return L.fgsm(m, x, y, name, name != "MLP", binary, EPS)
     assert kind == "PGD"
     return L.pgd(
-    m, x, y, name, name != "MLP", binary, EPS, 5, 0.025 if train else 0.005
+    m, x, y, name, name != "MLP", binary, EPS,
+    5 if train else 20,
+    0.025 if train else 0.005
     )
 
 
