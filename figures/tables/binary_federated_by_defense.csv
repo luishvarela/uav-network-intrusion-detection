@@ -1,0 +1,4 @@
+Task,Seed,Defense,Accuracy_Clean,Accuracy_FGSM,Accuracy_PGD,Drop_Accuracy_FGSM_pp,Drop_Accuracy_PGD_pp,Macro_F1_Clean,Macro_F1_FGSM,Macro_F1_PGD,Drop_Macro_F1_FGSM_pp,Drop_Macro_F1_PGD_pp
+binary,42,None,0.9354,0.813,0.7925,12.25,14.3,0.9329,0.8086,0.7863,12.43,14.66
+binary,42,AT-FGSM,0.9331,0.9082,0.9076,2.48,2.55,0.9329,0.908,0.9074,2.48,2.55
+binary,42,AT-PGD,0.9277,0.9123,0.9121,1.53,1.55,0.9272,0.9118,0.9116,1.54,1.56

@@ -1,0 +1,4 @@
+Task,Seed,Defense,Accuracy_Clean,Accuracy_FGSM,Accuracy_PGD,Drop_Accuracy_FGSM_pp,Drop_Accuracy_PGD_pp,Macro_F1_Clean,Macro_F1_FGSM,Macro_F1_PGD,Drop_Macro_F1_FGSM_pp,Drop_Macro_F1_PGD_pp
+multiclass,42,None,0.8651,0.7232,0.7035,14.2,16.16,0.6009,0.4501,0.4379,15.09,16.3
+multiclass,42,AT-FGSM,0.8361,0.807,0.8059,2.91,3.02,0.5526,0.5058,0.505,4.67,4.76
+multiclass,42,AT-PGD,0.8366,0.8075,0.8069,2.92,2.97,0.555,0.497,0.4978,5.8,5.73
